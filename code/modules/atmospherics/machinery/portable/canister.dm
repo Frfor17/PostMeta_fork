@@ -313,6 +313,15 @@
 	greyscale_config = /datum/greyscale_config/canister/double_stripe
 	greyscale_colors = "#009a00#006600"
 
+/obj/machinery/portable_atmospherics/canister/opasnium
+	name = "\improper Opasnium canister"
+	gas_type = /datum/gas/opasnium
+	filled = 1
+	icon_state = "/obj/machinery/portable_atmospherics/canister/zauker"
+	post_init_icon_state = ""
+	greyscale_config = /datum/greyscale_config/canister/double_stripe
+	greyscale_colors = "#009a00#006600"
+
 // Special canisters below here
 
 /obj/machinery/portable_atmospherics/canister/fusion_test

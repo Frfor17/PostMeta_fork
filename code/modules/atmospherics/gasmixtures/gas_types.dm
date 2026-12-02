@@ -316,6 +316,19 @@
 		It is highly sought after due to its rarity, and will export for a high price."
 	primary_color = COLOR_MAROON
 
+/datum/gas/opasnium
+	id = GAS_OPASNIUM
+	specific_heat = 1
+	name = "OPASNIUM"
+	cargo_flags = GAS_DANGEROUS | GAS_EXPORTABLE
+	gas_overlay = "antinoblium"
+	moles_visible = MOLES_GAS_VISIBLE
+	fusion_power = 20
+	rarity = 1
+	base_value = 10
+	desc = "ПАРЕНЬ ЧТО ЭТО"
+	primary_color = COLOR_MAROON
+
 /obj/effect/overlay/gas
 	icon = 'icons/effects/atmospherics.dmi'
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT

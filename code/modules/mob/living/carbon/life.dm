@@ -160,7 +160,7 @@
 		breath = empty_breath
 
 	// Ensure gas volumes are present.
-	breath.assert_gases(/datum/gas/bz, /datum/gas/carbon_dioxide, /datum/gas/freon, /datum/gas/plasma, /datum/gas/pluoxium, /datum/gas/miasma, /datum/gas/nitrous_oxide, /datum/gas/nitrium, /datum/gas/oxygen)
+	breath.assert_gases(/datum/gas/bz, /datum/gas/carbon_dioxide, /datum/gas/freon, /datum/gas/plasma, /datum/gas/pluoxium, /datum/gas/miasma, /datum/gas/nitrous_oxide, /datum/gas/nitrium, /datum/gas/oxygen, /datum/gas/opasnium)
 
 	/// The list of gases in the breath.
 	var/list/breath_moles = breath.moles
@@ -202,6 +202,8 @@
 	var/nitrium_pp = 0
 	var/miasma_pp = 0
 
+	var/opasnium_pp = 0
+
 	var/can_breathe_vacuum = HAS_TRAIT(src, TRAIT_NO_BREATHLESS_DAMAGE)
 
 	// Check for moles of gas and handle partial pressures / special conditions.
@@ -218,6 +220,7 @@
 		miasma_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/miasma])
 		n2o_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/nitrous_oxide])
 		nitrium_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/nitrium])
+		opasnium_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/opasnium])
 
 	// Breath has 0 moles of gas.
 	else if(can_breathe_vacuum)
@@ -383,6 +386,9 @@
 			need_mob_update += adjust_tox_loss(nitrium_pp * 0.05, updating_health = FALSE)
 		if(need_mob_update)
 			updatehealth()
+
+	if(opasnium_pp)
+		gib()
 
 	// Handle chemical euphoria mood event, caused by N2O.
 	if (n2o_euphoria == EUPHORIA_ACTIVE)
