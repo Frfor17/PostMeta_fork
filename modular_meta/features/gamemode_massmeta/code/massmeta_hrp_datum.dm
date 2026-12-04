@@ -1,0 +1,1 @@
+/datum/hrp_massmeta_gamemode
